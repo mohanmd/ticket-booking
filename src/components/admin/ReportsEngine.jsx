@@ -84,14 +84,12 @@ export default function ReportsEngine() {
       
       {/* Top Selector & Action Buttons Header */}
       <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-100 pb-4">
-          <div>
-            <h2 className="text-xl font-bold font-serif text-slate-900 flex items-center gap-2">
-              <FileSpreadsheet className="w-5 h-5 text-[#c85a32]" />
-              Executive Reports & Audit Logs Engine
-            </h2>
-            <p className="text-xs text-slate-500">Generate, view, and export official heritage site compliance reports.</p>
-          </div>
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Reports & Logs</h1>
+          <p className="text-xs text-slate-500">View earnings, visitor numbers, and daily activity logs.</p>
+        </div>
 
           {/* Export Buttons */}
           <div className="flex items-center gap-3">

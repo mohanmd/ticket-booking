@@ -13,7 +13,8 @@ import {
   QrCode, 
   ExternalLink,
   Menu,
-  X
+  X,
+  ShoppingBag
 } from 'lucide-react';
 
 export default function AdminLayout({ children }) {
@@ -21,12 +22,13 @@ export default function AdminLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   const navItems = [
-    { id: 'dashboard', name: 'Dashboard', icon: LayoutDashboard },
-    { id: 'tickets', name: 'Ticket Management', icon: Ticket },
-    { id: 'visitors', name: 'Visitor Management', icon: Users },
-    { id: 'payments', name: 'Payment Management', icon: CreditCard },
-    { id: 'reports', name: 'Reports Engine', icon: FileSpreadsheet },
-    { id: 'config', name: 'System Configuration', icon: Settings }
+    { id: 'dashboard', name: 'Overview', icon: LayoutDashboard },
+    { id: 'pos-booking', name: 'Sell Ticket', icon: ShoppingBag },
+    { id: 'tickets', name: 'Tickets', icon: Ticket },
+    { id: 'visitors', name: 'Visitors', icon: Users },
+    { id: 'payments', name: 'Payments', icon: CreditCard },
+    { id: 'reports', name: 'Reports', icon: FileSpreadsheet },
+    { id: 'config', name: 'Settings', icon: Settings }
   ];
 
   return (

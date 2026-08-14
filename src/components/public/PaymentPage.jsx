@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { 
   CreditCard, 
+  Banknote,
   Lock, 
   CheckCircle, 
   XCircle, 
@@ -213,30 +214,78 @@ export default function PaymentPage() {
           <div className="lg:col-span-7">
             <form onSubmit={handlePayNow} className="bg-white p-8 rounded-2xl border border-[#eee0cb] shadow-md space-y-6">
               
-              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-                <h2 className="text-lg font-bold text-[#0f233d] font-serif flex items-center gap-2">
-                  <CreditCard className="w-5 h-5 text-[#c85a32]" />
-                  Card Payment Details
-                </h2>
-                <div className="flex items-center gap-1.5 text-xs text-slate-500">
-                  <Lock className="w-3.5 h-3.5 text-[#10b981]" />
-                  <span>256-bit SSL Encrypted</span>
+              {/* Payment Method Selector (Card / Cash) */}
+              <div className="space-y-2">
+                <label className="block text-xs font-bold text-slate-800 uppercase tracking-wide">
+                  Select Payment Method
+                </label>
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => updateDraft({ selectedPaymentMethod: 'Card' })}
+                    className={`p-3.5 rounded-xl border-2 flex items-center justify-center gap-2.5 transition-all ${
+                      (bookingDraft.selectedPaymentMethod || 'Card') === 'Card'
+                        ? 'border-[#c85a32] bg-[#c85a32]/10 text-[#c85a32] font-bold shadow-sm'
+                        : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                    }`}
+                  >
+                    <CreditCard className="w-4 h-4" />
+                    <span className="text-xs font-bold">Credit / Debit Card</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => updateDraft({ selectedPaymentMethod: 'Cash' })}
+                    className={`p-3.5 rounded-xl border-2 flex items-center justify-center gap-2.5 transition-all ${
+                      bookingDraft.selectedPaymentMethod === 'Cash'
+                        ? 'border-emerald-600 bg-emerald-50 text-emerald-800 font-bold shadow-sm'
+                        : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                    }`}
+                  >
+                    <Banknote className="w-4 h-4" />
+                    <span className="text-xs font-bold">Cash at Gate Counter</span>
+                  </button>
                 </div>
               </div>
 
-              {/* Name on Card */}
-              <div className="space-y-1.5">
-                <label className="block text-xs font-bold text-slate-800 uppercase tracking-wide">
-                  Name on Card
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={cardName}
-                  onChange={(e) => setCardName(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#c85a32] text-sm font-semibold text-slate-900"
-                />
-              </div>
+              {(bookingDraft.selectedPaymentMethod || 'Card') === 'Card' ? (
+                <>
+                  <div className="flex items-center justify-between border-b border-slate-100 pb-2 pt-2">
+                    <h2 className="text-sm font-bold text-[#0f233d] flex items-center gap-2">
+                      <CreditCard className="w-4 h-4 text-[#c85a32]" />
+                      Card Payment Details
+                    </h2>
+                    <div className="flex items-center gap-1.5 text-[11px] text-slate-500">
+                      <Lock className="w-3.5 h-3.5 text-[#10b981]" />
+                      <span>256-bit SSL Encrypted</span>
+                    </div>
+                  </div>
+
+                  {/* Name on Card */}
+                  <div className="space-y-1.5">
+                    <label className="block text-xs font-bold text-slate-800 uppercase tracking-wide">
+                      Name on Card
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={cardName}
+                      onChange={(e) => setCardName(e.target.value)}
+                      className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#c85a32] text-sm font-semibold text-slate-900"
+                    />
+                  </div>
+                </>
+              ) : (
+                <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
+                  <div className="flex items-center gap-2 text-emerald-900 font-bold text-sm">
+                    <Banknote className="w-5 h-5 text-emerald-600" />
+                    Pay Cash upon Arrival
+                  </div>
+                  <p className="text-xs text-emerald-800 leading-relaxed">
+                    Your QR reservation ticket will be reserved immediately. Present your reference code at the Mutrah Fort main ticketing window to pay <strong>{totalAmount.toFixed(2)} OMR</strong> in Cash and receive instant turnstile entry pass.
+                  </p>
+                </div>
+              )}
 
               {/* Card Number */}
               <div className="space-y-1.5">

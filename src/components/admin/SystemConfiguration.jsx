@@ -91,18 +91,18 @@ export default function SystemConfiguration() {
         <div>
           <h2 className="text-xl font-bold font-serif text-slate-900 flex items-center gap-2">
             <Settings className="w-5 h-5 text-[#c85a32]" />
-            System Configuration & Administration
+            Settings
           </h2>
-          <p className="text-xs text-slate-500">Configure ticket categories, pricing, fort rules, closure holidays, and email templates.</p>
+          <p className="text-xs text-slate-500">Change ticket prices, opening hours, closed days, and email messages.</p>
         </div>
 
         <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3">
           {[
-            { id: 'tickets', name: 'Ticket Types & Pricing', icon: Ticket },
-            { id: 'rules', name: 'Booking Rules & Timings', icon: Clock },
-            { id: 'holidays', name: 'Fort Closure Holidays', icon: Calendar },
-            { id: 'gateway', name: 'Payment Gateway Config', icon: CreditCard },
-            { id: 'email', name: 'Email Confirmation Templates', icon: Mail }
+            { id: 'tickets', name: 'Ticket Prices', icon: Ticket },
+            { id: 'rules', name: 'Rules & Hours', icon: Clock },
+            { id: 'holidays', name: 'Closed Days', icon: Calendar },
+            { id: 'gateway', name: 'Payment Setup', icon: CreditCard },
+            { id: 'email', name: 'Email Messages', icon: Mail }
           ].map((t) => {
             const Icon = t.icon;
             return (

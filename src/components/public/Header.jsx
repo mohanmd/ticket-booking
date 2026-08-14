@@ -1,6 +1,6 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
-import { ShieldCheck, Compass, QrCode, Lock, Ticket, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, Compass, QrCode, Lock, Ticket, CheckCircle2, Smartphone } from 'lucide-react';
 
 export default function Header() {
   const { activeView, setActiveView, adminAuth, setAdminTab } = useApp();
@@ -43,8 +43,9 @@ export default function Header() {
               {[
                 { id: 'landing', label: 'Home' },
                 { id: 'ticket-select', label: 'Book Tickets', icon: Ticket },
+                { id: 'mobile', label: 'Mobile App View', icon: Smartphone, highlight: true },
                 { id: 'scanner', label: 'Gate Scanner', icon: QrCode, accent: true },
-              ].map(({ id, label, icon: Icon, accent }) => {
+              ].map(({ id, label, icon: Icon, accent, highlight }) => {
                 const active = activeView === id || (id === 'ticket-select' && isCheckoutStep);
                 return (
                   <button
@@ -55,6 +56,8 @@ export default function Header() {
                         ? accent ? 'bg-emerald-600 text-white' : 'bg-[#c85a32] text-white'
                         : accent
                         ? 'text-emerald-700 hover:bg-emerald-50'
+                        : highlight
+                        ? 'text-[#c85a32] bg-amber-50 hover:bg-amber-100 border border-amber-200'
                         : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                     }`}
                   >

@@ -152,17 +152,17 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Payment Success Rate */}
+        {/* Paid Bookings Rate */}
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2 relative overflow-hidden group hover:border-emerald-300 transition-all">
           <div className="flex justify-between items-center text-slate-500">
-            <span className="text-xs font-semibold uppercase tracking-wider">Payment Rate</span>
+            <span className="text-xs font-semibold uppercase tracking-wider">Paid Bookings</span>
             <div className="p-2 rounded-xl bg-emerald-50 text-emerald-600">
               <CreditCard className="w-4 h-4" />
             </div>
           </div>
           <div className="text-2xl font-bold text-emerald-600">{paymentSuccessRate}%</div>
           <div className="text-[11px] text-slate-500 font-mono">
-            Gateway conversion
+            {successfulBookings.length} of {bookings.length} paid
           </div>
         </div>
 
@@ -343,8 +343,8 @@ export default function Dashboard() {
                 <CreditCard className="w-4 h-4 text-blue-600" />
               </div>
               <div>
-                <h3 className="font-bold text-slate-900 text-base">Payment Method Analytics</h3>
-                <p className="text-xs text-slate-[#500]">Transactions grouped by payment channel</p>
+                <h3 className="font-bold text-slate-900 text-base">Payment Methods</h3>
+                <p className="text-xs text-slate-500">How visitors paid for tickets</p>
               </div>
             </div>
             <button
